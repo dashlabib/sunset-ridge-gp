@@ -1,1 +1,1 @@
-{"private":true,"type":"module"}
+{"description":"Sunset Ridge Grand Prix — an original top-down 2D arcade racing game for make.fun","name":"sunset-ridge-gp","private":true,"scripts":{"handin":"node main.ts"},"type":"module","version":"1.0.0"}

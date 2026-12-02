@@ -1,54 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunset Ridge Grand Prix</title>
+<title>Sunset Ridge Grand Prix — top-down arcade racing</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage">
-  <canvas id="game"></canvas>
+<canvas id="game"></canvas>
 
-  <!-- HUD: lap, position, speed, time, best lap, minimap. DOM, not canvas,
-       so it stays crisp and readable in a screenshot. -->
-  <div id="hud">
-    <div class="hud-box" id="hud-lap-box"><span id="hud-lap">LAP 1/3</span></div>
-    <div class="hud-box" id="hud-pos-box"><span id="hud-pos">5th</span><span class="hud-sub">OF 5</span></div>
-    <div class="hud-box" id="hud-speed-box"><span id="hud-speed">0</span><span class="hud-unit">km/h</span><div id="speed-bar"><div id="speed-fill"></div></div></div>
-    <div class="hud-box" id="hud-time-box"><span id="hud-time">00:00.000</span><span class="hud-sub" id="hud-best">BEST --:--.---</span></div>
-    <canvas id="minimap" width="230" height="150"></canvas>
+<!-- Race HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div id="hud-lap" class="hud-big">LAP 1/3</div>
+    <div id="hud-pos" class="hud-big pos">5th / 5</div>
   </div>
-  <div id="banner"></div>
-  <div id="banner-sub"></div>
-  <div id="track-tag"><span id="track-name">Sunset Ridge Circuit</span><span id="track-blurb"></span></div>
+  <div class="hud-mid">
+    <div id="banner" class="hidden"></div>
+    <div id="track-name" class="hud-track">Sunset Ridge Circuit</div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-time-row"><span>TIME</span><strong id="hud-time">00:00.000</strong></div>
+    <div class="hud-time-row"><span>BEST</span><strong id="hud-best">--:--.---</strong></div>
+    <div class="speedbox">
+      <span id="hud-speed">0</span><span class="unit">km/h</span>
+      <div class="speedbar"><div id="hud-speedbar"></div></div>
+    </div>
+  </div>
+  <canvas id="minimap" width="220" height="150"></canvas>
+</div>
 
-  <!-- Title menu -->
-  <div id="menu">
+<div id="countdown" class="hidden">3</div>
+
+<!-- Main menu -->
+<div id="menu">
+  <div class="menu-inner">
     <h1>SUNSET RIDGE<br><span>GRAND PRIX</span></h1>
-    <p class="tagline">Three laps. Five cars. One ridge road at golden hour.</p>
-    <div id="track-list"></div>
-    <button id="start-btn">START RACE</button>
-    <p class="controls">↑ / W accelerate &nbsp;·&nbsp; ↓ / S brake &nbsp;·&nbsp; ← → / A D steer &nbsp;·&nbsp; SPACE drift &nbsp;·&nbsp; M mute &nbsp;·&nbsp; R restart</p>
-    <p class="fineprint">An original game built for make.fun's best racing game bounty. No network, no accounts, just driving.</p>
+    <p class="tagline">Five cars. Three laps. Two circuits carved into the ridge at golden hour.</p>
+    <h2>Choose your circuit</h2>
+    <div class="tracks">
+      <button class="track-card selected" data-index="0">
+        <strong>Sunset Ridge Circuit</strong>
+        <span>Fast main straight, diving hairpin, climbing S-bend</span>
+        <em>3 laps · 5 cars</em>
+      </button>
+      <button class="track-card" data-index="1">
+        <strong>Ember Hollow Loop</strong>
+        <span>Short and tight — two hairpins, no place to rest</span>
+        <em>3 laps · 5 cars</em>
+      </button>
+    </div>
+    <button id="start-btn" class="big-btn">🏁 START RACE</button>
+    <div class="controls">
+      <span>↑/W accelerate</span><span>↓/S brake / reverse</span><span>←→/AD steer</span>
+      <span>Space drift</span><span>R restart</span><span>Esc/P pause</span>
+      <span id="mute-label">🔊 Sound on (M)</span>
+    </div>
+    <p class="foot">An original game — art, sound and circuits made in code. No network, no account, just driving.</p>
   </div>
+</div>
 
-  <!-- Results -->
-  <div id="results" class="hidden">
-    <h2>RACE RESULTS</h2>
+<!-- Results -->
+<div id="results" class="hidden">
+  <div class="results-inner">
+    <h2 id="results-title">RACE RESULTS</h2>
     <table>
-      <thead><tr><th>#</th><th>DRIVER</th><th>TIME</th><th>BEST LAP</th><th>LAPS</th></tr></thead>
+      <thead><tr><th>#</th><th>Driver</th><th>Time</th><th>Best lap</th><th>Gap</th></tr></thead>
       <tbody id="results-body"></tbody>
     </table>
     <div class="results-btns">
-      <button id="again-btn">RACE AGAIN</button>
-      <button id="menu-btn">CHANGE TRACK</button>
+      <button id="again-btn" class="big-btn">↻ RACE AGAIN</button>
+      <button id="menu-btn" class="ghost-btn">Change circuit</button>
     </div>
-    <p class="controls">Press R to race again</p>
+    <p class="foot">Press Enter for the menu, R to restart.</p>
   </div>
-
-  <button id="mute-btn">🔊 Sound on</button>
 </div>
+
+<!-- Pause -->
+<div id="pause" class="hidden">
+  <div class="pause-inner">
+    <h2>PAUSED</h2>
+    <div class="results-btns">
+      <button id="resume-btn" class="big-btn">▶ RESUME</button>
+      <button id="restart-btn" class="ghost-btn">↻ Restart race</button>
+    </div>
+    <p class="foot">Esc / P to resume · R to restart</p>
+  </div>
+</div>
+
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

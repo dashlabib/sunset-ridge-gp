@@ -1,56 +1,43 @@
-// input.js — keyboard and mouse, in one place. The game reads this object
-// every frame; menus read the edge-triggered `pressed` set. Keys are tracked
-// by `code` so WASD and arrows both work and layouts do not matter.
+// input.js — keyboard state for Sunset Ridge Grand Prix.
+// Keys are tracked as a live set so holding a key down reads true every
+// frame; the game polls this object rather than reacting to single events.
+
+const GAME_KEYS = new Set([
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ',
+  'w', 'a', 's', 'd', 'W', 'A', 'S', 'D',
+  'm', 'M', 'r', 'R', 'p', 'P', 'Escape', 'Enter',
+]);
 
 export function makeInput() {
-  const input = {
-    keys: new Set(),
-    pressed: new Set(),
-    mouse: { x: 0, y: 0, clicked: false },
-    attach() {
-      window.addEventListener('keydown', (e) => {
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-          e.preventDefault();
-        }
-        if (!e.repeat) input.pressed.add(e.code);
-        input.keys.add(e.code);
-      });
-      window.addEventListener('keyup', (e) => {
-        input.keys.delete(e.code);
-      });
-      window.addEventListener('blur', () => {
-        input.keys.clear();
-      });
-      window.addEventListener('mousemove', (e) => {
-        input.mouse.x = e.clientX;
-        input.mouse.y = e.clientY;
-      });
-      window.addEventListener('mousedown', () => {
-        input.mouse.clicked = true;
-      });
-      window.addEventListener('mouseup', () => {
-        input.mouse.clicked = false;
-      });
-    },
-    // Driving state, read every physics step.
-    drive() {
-      const up = input.keys.has('ArrowUp') || input.keys.has('KeyW');
-      const down = input.keys.has('ArrowDown') || input.keys.has('KeyS');
-      const left = input.keys.has('ArrowLeft') || input.keys.has('KeyA');
-      const right = input.keys.has('ArrowRight') || input.keys.has('KeyD');
-      return {
-        throttle: up ? 1 : 0,
-        brake: down ? 1 : 0,
-        steer: (left ? -1 : 0) + (right ? 1 : 0),
-        handbrake: input.keys.has('Space'),
-      };
-    },
-    wasPressed(code) {
-      return input.pressed.has(code);
-    },
-    endFrame() {
-      input.pressed.clear();
-    },
+  const keys = new Set();
+  const pressed = new Set(); // edge-triggered: consumed by the game each frame
+  const input = { keys, pressed };
+
+  input.attach = () => {
+    window.addEventListener('keydown', (e) => {
+      if (GAME_KEYS.has(e.key)) {
+        if (!e.repeat) pressed.add(e.key);
+        keys.add(e.key);
+        // Keep the page from scrolling on arrows / space.
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+      }
+    });
+    window.addEventListener('keyup', (e) => keys.delete(e.key));
+    window.addEventListener('blur', () => keys.clear());
   };
+
+  input.down = (key) => keys.has(key);
+  input.wasPressed = (key) => pressed.has(key);
+  input.endFrame = () => pressed.clear();
+
+  // Driving controls, read as a single object each frame.
+  input.drive = () => ({
+    throttle: (input.down('ArrowUp') || input.down('w') || input.down('W')) ? 1
+      : (input.down('ArrowDown') || input.down('s') || input.down('S')) ? -1 : 0,
+    steer: (input.down('ArrowLeft') || input.down('a') || input.down('A')) ? -1
+      : (input.down('ArrowRight') || input.down('d') || input.down('D')) ? 1 : 0,
+    drift: input.down(' '),
+  });
+
   return input;
 }
