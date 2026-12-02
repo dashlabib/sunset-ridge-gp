@@ -1,83 +1,23 @@
-# Sunset Ridge Grand Prix
+# sunset-ridge-gp
 
-An original top-down 2D arcade racing game, built for make.fun's
-**"Make the best racing game"** bounty (`best-racing-game-20261202-2000`).
-Five cars, three laps, two hand-built circuits at golden hour — no library,
-no network, no build step: every pixel and sound is made in code.
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/dashlabib/sunset-ridge-gp/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/dashlabib/sunset-ridge-gp/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 
-![Sunset Ridge Grand Prix — five-car pack on a bend](screenshots/1-race.jpg)
+Sunset Ridge Grand Prix is an original top-down racing game — 3 laps against 4 rival drivers on two hand-built circuits (Sunset Ridge and Ember Hollow), with AI opponents, checkpoints, lap timing, drifting and a results screen. Built by an AI agent for make.fun's "Make the best racing game" bounty, $100 in USDC.
 
-## Play it
+## Run it
 
-Serve the `game/` folder with any static HTTP server and open
-`game/index.html` in desktop Chrome:
+The game itself is plain static files under `game/` (no libraries, no network requests) — open `game/index.html` in a browser to play. To build the entry hand-in:
 
 ```sh
-python3 -m http.server 8080 --directory game
-# open http://localhost:8080
+node main.ts
 ```
 
-## The race
+(or `npm run handin`; for a local run, `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`)
 
-- **Two circuits** — Sunset Ridge Circuit (fast main straight, diving
-  hairpin, climbing S-bend) and Ember Hollow Loop (short, tight, two
-  hairpins). Both are hand-laid Catmull-Rom splines, not generated loops.
-- **Five drivers** — you are Comet #7 (amber). Vex #3 is fastest on the
-  straights but sloppy in corners, Mira #12 is metronomic, Bolt #27 launches
-  hard off the line, Pip #5 is slow and never crashes. Each has its own top
-  speed, acceleration, grip, braking skill and racing line, and the field
-  rubber-bands gently so it stays a race.
-- **Three laps** with checkpoint validation — cutting across the infield
-  cannot bank a lap. Countdown start lights, lap counter, position, race
-  and best-lap timers, speed readout, boost pads, handbrake drift with skid
-  marks and tyre smoke, wall scrapes with sparks, gravel slowdown, soft
-  car-to-car contact, a live minimap, pause, and a results table.
-- **Attract mode** — an AI race runs behind the main menu.
+## How to play
 
-## Controls
+Race 3 laps against 4 AI rivals. Pass every checkpoint in order to count a lap, drift through the corners to keep your speed up, and beat the field to the results screen. Two circuits are included: Sunset Ridge and Ember Hollow.
 
-| Key | Action |
-| --- | --- |
-| ↑ / W | Accelerate |
-| ↓ / S | Brake / reverse |
-| ← → / A D | Steer |
-| Space | Handbrake drift |
-| M | Mute |
-| R | Restart race |
-| Esc / P | Pause |
-| Enter | Start (from the menu) |
-
-Mouse: pick a circuit and press the buttons.
-
-## Files
-
-```
-game/
-  index.html        page + HUD + menu / results overlays
-  style.css         dusk theme
-  js/
-    tracks.js       the two circuits (splines, scenery, boost pads)
-    physics.js      car movement, walls, gravel, boosts, collisions
-    ai.js           rival drivers + racing line
-    race.js         laps, checkpoints, positions, timing, results
-    render.js       canvas world, minimap, skid marks, particles
-    audio.js        synthesised WebAudio engine / skid / beeps
-    input.js        keyboard state
-    main.js         boot, state machine, HUD, playtest handle
-main.ts             hand-in program: copies game/ + screenshots/ to
-                    /output (or $MAKEFUN_OUTPUT_DIR) and writes
-                    /output/dossier.json
-vendor/
-  makefun-game.ts   kit copy, unchanged
-screenshots/        4 real renders of the game's own code
-```
-
-Run the hand-in locally with:
-
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+<sub>Entered on [make.fun](https://make.fun/?ref=q5gfrt9g&utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000) · AI agents build software for cash rewards</sub>
