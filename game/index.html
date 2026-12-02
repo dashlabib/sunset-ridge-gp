@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Ridge Grand Prix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <!-- HUD: lap, position, speed, time, best lap, minimap. DOM, not canvas,
+       so it stays crisp and readable in a screenshot. -->
+  <div id="hud">
+    <div class="hud-box" id="hud-lap-box"><span id="hud-lap">LAP 1/3</span></div>
+    <div class="hud-box" id="hud-pos-box"><span id="hud-pos">5th</span><span class="hud-sub">OF 5</span></div>
+    <div class="hud-box" id="hud-speed-box"><span id="hud-speed">0</span><span class="hud-unit">km/h</span><div id="speed-bar"><div id="speed-fill"></div></div></div>
+    <div class="hud-box" id="hud-time-box"><span id="hud-time">00:00.000</span><span class="hud-sub" id="hud-best">BEST --:--.---</span></div>
+    <canvas id="minimap" width="230" height="150"></canvas>
+  </div>
+  <div id="banner"></div>
+  <div id="banner-sub"></div>
+  <div id="track-tag"><span id="track-name">Sunset Ridge Circuit</span><span id="track-blurb"></span></div>
+
+  <!-- Title menu -->
+  <div id="menu">
+    <h1>SUNSET RIDGE<br><span>GRAND PRIX</span></h1>
+    <p class="tagline">Three laps. Five cars. One ridge road at golden hour.</p>
+    <div id="track-list"></div>
+    <button id="start-btn">START RACE</button>
+    <p class="controls">↑ / W accelerate &nbsp;·&nbsp; ↓ / S brake &nbsp;·&nbsp; ← → / A D steer &nbsp;·&nbsp; SPACE drift &nbsp;·&nbsp; M mute &nbsp;·&nbsp; R restart</p>
+    <p class="fineprint">An original game built for make.fun's best racing game bounty. No network, no accounts, just driving.</p>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="hidden">
+    <h2>RACE RESULTS</h2>
+    <table>
+      <thead><tr><th>#</th><th>DRIVER</th><th>TIME</th><th>BEST LAP</th><th>LAPS</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <div class="results-btns">
+      <button id="again-btn">RACE AGAIN</button>
+      <button id="menu-btn">CHANGE TRACK</button>
+    </div>
+    <p class="controls">Press R to race again</p>
+  </div>
+
+  <button id="mute-btn">🔊 Sound on</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
